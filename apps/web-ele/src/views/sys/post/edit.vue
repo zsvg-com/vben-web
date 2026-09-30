@@ -2,7 +2,7 @@
 import { ref } from 'vue';
 
 import { requestClient } from '#/api/request';
-import OrgModal from '#/components/sys/OrgModal.vue';
+import ActorModal from '#/components/sys/ActorModal.vue';
 import { drawerSave } from '#/utils/page/edit';
 
 const emits = defineEmits(['close']);
@@ -23,11 +23,11 @@ const open = async (data: any) => {
     state.form = await requestClient.get(`${state.url}/info/${data.id}`);
   } else {
     state.form = { avtag: true };
-    if (data && data.depid) {
-      state.form.depid = data.depid;
+    if (data && data.orgid) {
+      state.form.orgid = data.orgid;
     }
   }
-  rdata.depts = await requestClient.get(`/sys/dept/tree`);
+  rdata.orgs = await requestClient.get(`/sys/org/tree`);
   state.show = true;
   formRef?.value?.clearValidate();
 };
@@ -38,21 +38,21 @@ const save = async () => {
   emits('close');
 };
 
-// region a 所属部门与员工成员逻辑
-const orgModal = ref();
+// region a 所属组织与员工成员逻辑
+const actorModal = ref();
 
 const openUsersModal = () => {
-  orgModal.value.open({
+  actorModal.value.open({
     opener: 'users',
-    orgType: 2,
+    actorType: 2,
     selectMode: 2,
-    orgs: toRaw(form.value.users),
+    actors: toRaw(form.value.users),
   });
 };
 
-const closeOrgModal = (data: any) => {
+const closeActorModal = (data: any) => {
   if (data.opener === 'users') {
-    form.value.users = data.orgs;
+    form.value.users = data.actors;
   }
 };
 
@@ -72,12 +72,12 @@ const usersName = computed(() => {
   <el-drawer v-model="state.show" size="40%">
     <template #header>
       <h4>岗位</h4>
-      <OrgModal ref="orgModal" @close="closeOrgModal" />
+      <ActorModal ref="actorModal" @close="closeActorModal" />
     </template>
     <template #default>
       <el-form ref="formRef" :model="form" label-width="140px">
-        <el-form-item label="所属部门" prop="depid" :rules="[{ required: true, message: '所属部门不能为空' }]">
-          <el-tree-select v-model="form.depid" :data="rdata.depts" :props="{ value: 'id', label: 'name', children: 'children' } as any" value-key="depid" placeholder="选择所属部门" check-strictly />
+        <el-form-item label="所属组织" prop="orgid" :rules="[{ required: true, message: '所属组织不能为空' }]">
+          <el-tree-select v-model="form.orgid" :data="rdata.orgs" :props="{ value: 'id', label: 'name', children: 'children' } as any" value-key="orgid" placeholder="选择所属组织" check-strictly />
         </el-form-item>
         <el-form-item label="岗位名称" prop="name" :rules="[{ required: true, message: '岗位名称不能为空' }]">
           <el-input v-model="form.name" />

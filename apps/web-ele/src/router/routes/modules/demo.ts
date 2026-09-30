@@ -10,8 +10,8 @@ const routes: RouteRecordRaw[] = [
     path: '/demo',
     children: [
       {
-        name: 'DemoSingleMain',
-        path: '/demo/single/main',
+        name: 'DemoSingle',
+        path: '/demo/single',
         component: () => import('#/views/demo/single/main/index.vue'),
         meta: {
           title: '单一主表案例',
@@ -31,6 +31,22 @@ const routes: RouteRecordRaw[] = [
         component: () => import('#/views/demo/link/index.vue'),
         meta: {
           title: '关联主分子案例',
+        },
+      },
+      {
+        name: 'DemoPerm1',
+        path: '/demo/perm1',
+        component: () => import('#/views/demo/perm/way1/index.vue'),
+        meta: {
+          title: '数据权限案例1',
+        },
+      },
+      {
+        name: 'DemoPerm2',
+        path: '/demo/perm2',
+        component: () => import('#/views/demo/perm/way2/index.vue'),
+        meta: {
+          title: '数据权限案例2',
         },
       },
       {

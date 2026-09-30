@@ -6,7 +6,7 @@ import { debounce } from 'lodash-es';
 import AppvCard from './approval-card.vue';
 
 const state = reactive({
-  url: '/bpm/org/tree',
+  url: '/bpm/role/tree',
   loading: false,
   ids: [],
   form: {
@@ -93,7 +93,7 @@ const handleScroll = debounce(async (e: Event) => {
         <template #header>
           <div class="flex justify-between">
             <el-space>
-              <el-input style="width: 180px" v-model="state.form.name" placeholder="流程组织树" clearable @keyup.enter="listQuery(state)" />
+              <el-input style="width: 180px" v-model="state.form.name" placeholder="流程角色树" clearable @keyup.enter="listQuery(state)" />
               <el-button type="primary" @click="listQuery(state)" icon="Search"> 查询</el-button>
             </el-space>
             <el-space>

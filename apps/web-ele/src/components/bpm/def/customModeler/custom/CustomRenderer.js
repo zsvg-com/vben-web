@@ -46,7 +46,7 @@ export default function CustomRenderer(eventBus, styles, textRenderer) {
         // or customConfig[type]
         console.log('重构');
         let data = {};
-        data.tabna = 'sys_org [组织架构汇总表]';
+        data.tabna = 'sys_actor [系统参与者]';
         data.fields = [
           { name: 'id', comet: '主键' },
           { name: 'name', comet: '名称' },

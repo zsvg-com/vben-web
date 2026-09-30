@@ -16,7 +16,7 @@ import { VbenAvatar } from '@vben/common-ui';
       <div class="text-nowrap opacity-50">
         <el-tooltip placement="top" title="更新时间">
           <div class="flex items-center gap-1">
-            <span class="icon-[mdi--clock-outline] size-[16px]"></span>
+<!--            <span class="icon-[mdi&#45;&#45;clock-outline] size-[16px]"></span>-->
             <span>前更新</span>
           </div>
         </el-tooltip>

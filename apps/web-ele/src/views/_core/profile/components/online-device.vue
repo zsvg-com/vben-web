@@ -9,7 +9,7 @@ async function handleForceOffline(row: any) {
     cancelButtonText: '取消',
   })
     .then(async () => {
-      await requestClient.deleteWithMsg<void>(`/mon/online/user/kick/${row.tokenId}`);
+      await requestClient.deleteWithMsg<void>(`/mon/online/kick/${row.tokenId}`);
       await listQuery();
     })
     .catch(() => {});
@@ -25,7 +25,7 @@ onMounted(async () => {
 
 const listQuery = async () => {
   // const res = await onlineDeviceList();
-  state.list = await requestClient.get('/mon/online/user/list');
+  state.list = await requestClient.get('/mon/online/list');
   // state.list = res.rows;
 };
 </script>

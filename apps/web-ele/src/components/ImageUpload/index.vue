@@ -39,7 +39,7 @@ const dialogImageUrl = ref('');
 const dialogVisible = ref(false);
 
 const baseUrl = import.meta.env.VITE_GLOB_API_URL;
-const uploadImgUrl = ref(baseUrl + '/tool/oss/main/upload'); // 上传的图片服务器地址
+const uploadImgUrl = ref(baseUrl + '/tool/oss/upload'); // 上传的图片服务器地址
 const headers = ref(globalHeaders());
 
 const fileList = ref<any[]>([]);

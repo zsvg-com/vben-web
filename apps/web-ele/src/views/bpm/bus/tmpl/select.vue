@@ -19,11 +19,11 @@ const activeName = ref('k1');
 // region x.1 最近使用
 
 async function onSearch() {
-  receItems.value = await requestClient.get(`/gen/org/main?name=${state.receSearch}`);
+  receItems.value = await requestClient.get(`/gen/actor/main?name=${state.receSearch}`);
 }
 
 const receInit = async () => {
-  const res = await requestClient.get(`/bpm/bus/tmpl/list`);
+  const res = await requestClient.get(`/bpm/bust/list`);
   receItems.value = res.rows;
 };
 
@@ -38,7 +38,7 @@ function receItemClick(item: any) {
 
 async function nodeClick(node: any) {
   if (node && node.id) {
-    tierItems.value = await requestClient.get(`/bpm/bus/tmpl/list?catid=${node.id}`);
+    tierItems.value = await requestClient.get(`/bpm/bust/list?catid=${node.id}`);
   }
 }
 
@@ -55,7 +55,7 @@ function tierItemClick(item: any) {
 // region 与父组件的交互逻辑
 const openModal = async (data: any) => {
   state.show = true;
-  tierItems.value = await requestClient.get(`/bpm/bus/tmpl/list`);
+  tierItems.value = await requestClient.get(`/bpm/bust/list`);
 };
 
 defineExpose({ openModal });
@@ -86,12 +86,12 @@ onMounted(async () => {
           <el-row>
             <el-col :span="12">
               <div style="height: 390px">
-                <CateTree @node-click="nodeClick" url="/bpm/bus/cate/tree" />
+                <CateTree @node-click="nodeClick" url="/bpm/busc/tree" />
               </div>
             </el-col>
             <el-col :span="12">
               <div style="border: 1px solid #ccc; height: 390px; margin-left: 5px; overflow: auto">
-                <ul class="z-org-tree">
+                <ul class="z-actor-tree">
                   <li v-for="item in tierItems" :key="item.id" title=" " @click="tierItemClick(item)" style="display: flex">
                     <el-checkbox v-model="item.checked" />
                     <el-text truncated style="margin-left: 5px">{{ item.name }}</el-text>
@@ -107,7 +107,7 @@ onMounted(async () => {
             <el-button type="primary" style="margin-left: 10px" @click="onSearch">查询</el-button>
           </div>
           <div style="margin-top: 5px; overflow: auto; height: 353px; border: 1px solid #ccc">
-            <ul class="z-org-search" id="zOrgSearch" style="padding: 2px">
+            <ul class="z-actor-search" id="zActorSearch" style="padding: 2px">
               <li v-for="item in receItems" :key="item.id" title=" " @click="receItemClick(item)" style="display: flex">
                 <el-checkbox v-model="item.checked" />
                 <el-text truncated style="margin-left: 5px">{{ item.name }}</el-text>
@@ -134,7 +134,7 @@ onMounted(async () => {
 }
 
 /*搜索查询*/
-.z-org-search li {
+.z-actor-search li {
   /*width: 280px;*/
   width: 50%;
   float: left;
@@ -144,27 +144,26 @@ onMounted(async () => {
   /*margin: 3px;*/
 }
 
-.z-org-search li:hover {
+.z-actor-search li:hover {
   background-color: #f7efec;
 }
 
-.dark .z-org-search li:hover {
+.dark .z-actor-search li:hover {
   background-color: #1f1f1f;
 }
 
-/*!*组织架构树*!*/
-.z-org-tree li {
+.z-actor-tree li {
   margin: 3px;
   cursor: pointer;
   padding: 3px;
   list-style-type: none;
 }
 
-.z-org-tree li:hover {
+.z-actor-tree li:hover {
   background-color: #f7efec;
 }
 
-.dark .z-org-tree li:hover {
+.dark .z-actor-tree li:hover {
   background-color: #1f1f1f;
 }
 </style>

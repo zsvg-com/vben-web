@@ -4,7 +4,7 @@ import { drawerSave, reset } from '#/utils/page/edit';
 
 const emits = defineEmits(['close']);
 const state = reactive({
-  url: '/demo/single/main',
+  url: '/demo/single',
   show: false,
   form: {} as any,
 });
@@ -32,9 +32,6 @@ const save = async () => {
       <el-form ref="formRef" :model="form" label-width="140px" class="zform">
         <el-form-item label="XX名称" prop="name" :rules="[{ required: true, message: 'XX名称不能为空' }]">
           <el-input v-model="form.name" />
-        </el-form-item>
-        <el-form-item label="XX时间" prop="aaa">
-          <el-date-picker v-model="form.aaa" type="date" value-format="YYYY-MM-DD HH:mm:ss" />
         </el-form-item>
         <el-form-item label="备注" prop="notes">
           <el-input v-model="form.notes" :rows="3" type="textarea" />

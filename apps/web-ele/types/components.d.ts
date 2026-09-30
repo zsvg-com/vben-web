@@ -7,6 +7,7 @@ export {}
 /* prettier-ignore */
 declare module 'vue' {
   export interface GlobalComponents {
+    ActorModal: typeof import('./../src/components/sys/ActorModal.vue')['default']
     Code: typeof import('./../src/components/bpm/def/code.vue')['default']
     Cropper: typeof import('./../src/components/cropper/src/cropper.vue')['default']
     CropperAvatar: typeof import('./../src/components/cropper/src/cropper-avatar.vue')['default']
@@ -66,9 +67,6 @@ declare module 'vue' {
     ImageUpload: typeof import('./../src/components/ImageUpload/index.vue')['default']
     Iview: typeof import('./../src/components/bpm/inst/iview.vue')['default']
     Modal: typeof import('./../src/components/bpm/def/modal.vue')['default']
-    OrgModal: typeof import('./../src/components/sys/OrgModal.vue')['default']
-    OrgModal_old: typeof import('./../src/components/sys/OrgModal_old.vue')['default']
-    OrgModal2: typeof import('./../src/components/sys/OrgModal2.vue')['default']
     Pmodal: typeof import('./../src/components/bpm/pmodal.vue')['default']
     RouterLink: typeof import('vue-router')['RouterLink']
     RouterView: typeof import('vue-router')['RouterView']

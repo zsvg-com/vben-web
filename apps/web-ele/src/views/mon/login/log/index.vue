@@ -7,7 +7,7 @@ import { renderBrowserIcon, renderOsIcon } from '#/utils/render';
 import DrawerView from './view.vue';
 
 const state = reactive({
-  url: '/mon/login/log',
+  url: '/mon/login',
   loading: false,
   ids: [],
   form: {

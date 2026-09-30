@@ -11,7 +11,7 @@ import type {RouteRecordStringComponent} from "@vben-core/typings";
 export interface MenuMeta {
   icon: string;
   link?: string;
-  noCache: boolean;
+  catag: boolean;
   title: string;
 }
 
@@ -29,12 +29,12 @@ export interface MenuMeta {
 export interface Menu {
   alwaysShow?: boolean;
   children: Menu[];
-  component: string;
-  hidden: boolean;
+  comp: string;
+  shtag: boolean;
   meta: MenuMeta;
   name: string;
   path: string;
-  query?: string;
+  param?: string;
   redirect?: string;
 }
 
@@ -42,6 +42,7 @@ export interface Menu {
  * 获取用户所有菜单
  */
 export async function getAllMenusApi() {
-  return requestClient.get<Menu[]>('/system/menu/getRouters');
+  return requestClient.get<Menu[]>('/pub/menus');
+  // return requestClient.get<Menu[]>('/system/menu/getRouters');
   // return requestClient.get<RouteRecordStringComponent[]>('/menu/all');
 }

@@ -7,7 +7,7 @@ import { listDelete, listQuery, listSelect } from '#/utils/page/list';
 import DrawerEdit from './edit.vue';
 
 const state = reactive({
-  url: '/mon/job/main',
+  url: '/mon/job',
   loading: false,
   ids: [],
   form: {
@@ -80,7 +80,7 @@ const doOnce = async (id: string) => {
 const router = useRouter();
 
 function openLog() {
-  router.push('/mon/job/log');
+  router.push('/mon/jobl');
 }
 </script>
 

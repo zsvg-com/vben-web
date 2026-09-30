@@ -71,7 +71,7 @@ async function tabChange(tab: any) {
 // region x.1 最近使用
 
 async function onSearch() {
-  receItems.value = await requestClient.get(`/gen/org/main?name=${state.receSearch}`);
+  receItems.value = await requestClient.get(`/gen/actor/main?name=${state.receSearch}`);
   for (const rItem of receItems.value) {
     let flag = false;
     for (const sItem of seldItems.value) {
@@ -88,7 +88,7 @@ async function onSearch() {
 }
 
 const receInit = async () => {
-  receItems.value = await requestClient.get(`/gen/org/rece`);
+  receItems.value = await requestClient.get(`/gen/actor/rece`);
 };
 
 function receItemClick(item: any) {
@@ -104,7 +104,7 @@ function receItemClick(item: any) {
         receItems.value[i].checked = false;
       }
     }
-    // closeOrgModal();改成不自动关
+    // closeActorModal();改成不自动关
   } else {
     // 多选
     if (item.checked) {
@@ -135,7 +135,7 @@ function receItemClick(item: any) {
 
 async function nodeClick(node: any) {
   if (node && node.id) {
-    const res = await requestClient.get(`/bpm/bus/tmpl/list?cateId=${node.id}`);
+    const res = await requestClient.get(`/bpm/bust/list?cateId=${node.id}`);
     tierItems.value = res.rows;
     for (const tItem of tierItems.value) {
       for (const sItem of seldItems.value) {
@@ -161,7 +161,7 @@ function tierItemClick(item: any) {
         tierItems.value[i].checked = false;
       }
     }
-    // closeOrgModal();改成不自动关
+    // closeActorModal();改成不自动关
   } else {
     // 多选
     if (item.checked) {
@@ -227,7 +227,7 @@ const openModal = async (data: any) => {
   p_select_mode = data.selectMode;
   p_opener = data.opener;
   // 1.初始化
-  seldItems.value = data.orgs ? data.orgs : [];
+  seldItems.value = data.actors ? data.actors : [];
   // //2.设置最近使用与层级架构里item的check状态
   if (p_tab_key === 'k1') {
     for (const rItem of receItems.value) {
@@ -266,15 +266,15 @@ defineExpose({ openModal });
 const closeModal = async () => {
   const rawSeldItems = toRaw(seldItems.value);
   if (rawSeldItems && rawSeldItems.length > 0) {
-    // 更新后台数据库最近使用的ORGS
-    await requestClient.post('/gen/org/rece', rawSeldItems);
+    // 更新后台数据库最近使用的ACTORS
+    await requestClient.post('/gen/actor/rece', rawSeldItems);
   }
-  emits('close', { opener: p_opener, orgs: toRaw(rawSeldItems) });
+  emits('close', { opener: p_opener, actors: toRaw(rawSeldItems) });
   state.show = false;
 };
 
 const clearAndcloseModal = () => {
-  emits('close', { opener: p_opener, orgs: null });
+  emits('close', { opener: p_opener, actors: null });
   state.show = false;
 };
 // endregion
@@ -292,11 +292,11 @@ const clearAndcloseModal = () => {
                 <el-button type="primary" style="margin-left: 10px" @click="onSearch">查询 </el-button>
               </div>
               <div style="margin-top: 5px; overflow: auto; height: 353px; border: 1px solid #ccc">
-                <ul class="z-org-search" id="zOrgSearch" style="padding: 2px">
+                <ul class="z-actor-search" id="zActorSearch" style="padding: 2px">
                   <li v-for="item in receItems" :key="item.id" class="f-user" @click="receItemClick(item)">
                     <el-checkbox v-model="item.checked" />
                     <span class="layui-elip f-user-name">{{ item.name }}</span>
-                    <span class="layui-elip f-user-dept">{{ item.dept }}</span>
+                    <span class="layui-elip f-user-org">{{ item.org }}</span>
                   </li>
                 </ul>
               </div>
@@ -305,12 +305,12 @@ const clearAndcloseModal = () => {
               <el-row>
                 <el-col :span="12">
                   <div style="height: 390px">
-                    <CateTree @node-click="nodeClick" url="/bpm/bus/cate" ref="cateTreeRef" />
+                    <CateTree @node-click="nodeClick" url="/bpm/busc" ref="cateTreeRef" />
                   </div>
                 </el-col>
                 <el-col :span="12">
                   <div style="border: 1px solid #ccc; height: 390px; margin-left: 5px; overflow: auto">
-                    <ul class="z-org-tree">
+                    <ul class="z-actor-tree">
                       <li v-for="item in tierItems" :key="item.id" class="f-user" title=" " @click="tierItemClick(item)">
                         <el-checkbox v-model="item.checked" />
                         <span>{{ item.name }}</span>
@@ -329,7 +329,7 @@ const clearAndcloseModal = () => {
               <div style="margin-top: 20px">已 选</div>
             </div>
             <div style="border: 1px solid #ccc; height: 390px; overflow: auto">
-              <ul class="z-org-selected" style="position: relative">
+              <ul class="z-actor-selected" style="position: relative">
                 <li v-for="item in seldItems" :key="item.id" class="f-user" style="overflow: hidden">
                   <el-icon @click="selectedItemClick(item)">
                     <CircleClose />
@@ -389,7 +389,7 @@ const clearAndcloseModal = () => {
 }
 
 .f-user .f-user-name,
-.f-user .f-user-dept {
+.f-user .f-user-org {
   display: block;
 }
 
@@ -397,12 +397,12 @@ const clearAndcloseModal = () => {
   margin-top: 6px;
 }
 
-.f-user .f-user-dept {
+.f-user .f-user-org {
   color: #a599b2;
 }
 
 /*最近*/
-/*.z-org-recently li {*/
+/*.z-actor-recently li {*/
 /*	width: 33%;*/
 /*	float: left;*/
 /*	cursor: pointer;*/
@@ -410,12 +410,12 @@ const clearAndcloseModal = () => {
 /*	list-style-type: none;*/
 /*}*/
 
-/*.z-org-recently li:hover {*/
+/*.z-actor-recently li:hover {*/
 /*	background-color: #f7efec;*/
 /*}*/
 
 /*搜索查询*/
-.z-org-search li {
+.z-actor-search li {
   /*width: 280px;*/
   width: 50%;
   float: left;
@@ -425,47 +425,46 @@ const clearAndcloseModal = () => {
   /*margin: 3px;*/
 }
 
-.z-org-search li:hover {
+.z-actor-search li:hover {
   background-color: #f7efec;
 }
 
-.dark .z-org-search li:hover {
+.dark .z-actor-search li:hover {
   background-color: #1f1f1f;
 }
 
-/*!*组织架构树*!*/
-.z-org-tree li {
+.z-actor-tree li {
   margin: 3px;
   cursor: pointer;
   padding: 3px;
   list-style-type: none;
 }
 
-.z-org-tree li:hover {
+.z-actor-tree li:hover {
   background-color: #f7efec;
 }
 
-.dark .z-org-tree li:hover {
+.dark .z-actor-tree li:hover {
   background-color: #1f1f1f;
 }
 
 /*已选的*/
-.z-org-selected li {
+.z-actor-selected li {
   margin: 3px;
   cursor: pointer;
   padding: 3px;
   list-style-type: none;
 }
 
-.z-org-selected li:hover {
+.z-actor-selected li:hover {
   background-color: #f7efec;
 }
 
-.dark .z-org-selected li:hover {
+.dark .z-actor-selected li:hover {
   background-color: #1f1f1f;
 }
 
-.z-org-selected .f-user .el-icon {
+.z-actor-selected .f-user .el-icon {
   /*float: left;*/
   /*position:relative;*/
   position: absolute;
@@ -476,16 +475,16 @@ const clearAndcloseModal = () => {
   margin-left: 42px;
 }
 
-.z-org-selected li:hover .el-icon {
+.z-actor-selected li:hover .el-icon {
   display: inline;
 }
 
-.z-org-selected .f-user img {
+.z-actor-selected .f-user img {
   display: inline;
   /*float: none;*/
 }
 
-.z-org-selected .f-user-name2 {
+.z-actor-selected .f-user-name2 {
   display: block;
   margin-top: 14px;
 }

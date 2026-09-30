@@ -5,7 +5,7 @@ import { emitter } from '../mitt';
 import EditModal from './edit.vue';
 
 const state = reactive({
-  url: '/tool/dict/main',
+  url: '/tool/dict',
   loading: false,
   ids: [],
   form: {

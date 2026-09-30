@@ -3,7 +3,7 @@ import { requestClient } from '#/api/request';
 import { renderJsonPreview } from '#/utils/render';
 
 const state = reactive({
-  url: '/mon/job/log',
+  url: '/mon/jobl',
   show: false,
   form: { avtag: true } as any,
 });

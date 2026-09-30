@@ -23,12 +23,12 @@ onMounted(async () => {
     state.form = await requestClient.get(`${state.url}/info/${id}`);
   } else {
     state.form = { avtag: true };
-    const depid = route.query?.depid;
-    if (depid) {
-      state.form.depid = depid;
+    const orgid = route.query?.orgid;
+    if (orgid) {
+      state.form.orgid = orgid;
     }
   }
-  rdata.depts = await requestClient.get(`/sys/dept/tree`);
+  rdata.orgs = await requestClient.get(`/sys/org/tree`);
   formRef?.value?.clearValidate();
 });
 
@@ -58,8 +58,8 @@ const save = async () => {
       </template>
       <div style="height: calc(100% - 50px); overflow: auto; padding-top: 5px; padding-left: 0; padding-right: 0">
         <el-form :inline="true" ref="formRef" :model="form" label-width="140px" class="zform">
-          <el-form-item label="所属部门" prop="depid" :rules="[{ required: true, message: '所属部门不能为空' }]">
-            <el-tree-select v-model="form.depid" :data="rdata.depts" :props="{ value: 'id', label: 'name' } as any" value-key="depid" placeholder="选择所属部门" check-strictly />
+          <el-form-item label="所属组织" prop="orgid" :rules="[{ required: true, message: '所属组织不能为空' }]">
+            <el-tree-select v-model="form.orgid" :data="rdata.orgs" :props="{ value: 'id', label: 'name' } as any" value-key="orgid" placeholder="选择所属组织" check-strictly />
           </el-form-item>
           <el-form-item label="用户昵称" prop="name" :rules="[{ required: true, message: '用户昵称不能为空' }]">
             <el-input v-model="form.name" />

@@ -4,7 +4,7 @@ import { drawerSave, reset } from '#/utils/page/edit';
 
 const emits = defineEmits(['close']);
 const state = reactive({
-  url: '/mon/job/main',
+  url: '/mon/job',
   show: false,
   form: {} as any,
 });

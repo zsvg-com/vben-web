@@ -4,7 +4,7 @@ import { Page } from '@vben/common-ui';
 import { Pane, Splitpanes } from 'splitpanes';
 
 import { requestClient } from '#/api/request';
-import DeptTree from '#/components/tree/ViewTree.vue';
+import OrgTree from '#/components/tree/ViewTree.vue';
 import { listDelete, listItemDelete, listQuery, listSelect } from '#/utils/page/list';
 
 import DrawerEdit from './dedit.vue';
@@ -47,8 +47,8 @@ onMounted(async () => {
 });
 
 const nodeClick = async (node: any) => {
-  state.form.depid = node.id;
-  // state.form.deptName = node.name;
+  state.form.orgid = node.id;
+  // state.form.orgna = node.name;
   await listQuery(state);
 };
 
@@ -109,7 +109,7 @@ const isActive = (value: any) => {
   <Page auto-content-height>
     <Splitpanes class="default-theme" v-show="state.pageShow">
       <Pane :size="state.leftPaneSize">
-        <DeptTree @node-click="nodeClick" url="/sys/dept/tree" tip="部门名称" :expand="true" />
+        <OrgTree @node-click="nodeClick" url="/sys/org/tree" tip="组织名称" :expand="true" />
       </Pane>
       <Pane>
         <el-card class="box-card" style="height: 100%" body-style="height: 100%">
@@ -143,7 +143,7 @@ const isActive = (value: any) => {
                   <el-option label="抽屉编辑" value="D" />
                   <el-option label="页签编辑" value="T" />
                 </el-select>
-                <el-button icon="Plus" v-access:code="['sys:user:edit']" type="success" plain @click="editOpen({ depid: state.form.depid })">新增 </el-button>
+                <el-button icon="Plus" v-access:code="['sys:user:edit']" type="success" plain @click="editOpen({ orgid: state.form.orgid })">新增 </el-button>
                 <el-button icon="Delete" v-access:code="['sys:user:delete']" type="danger" plain @click="listDelete(state)" :disabled="state.multiple">删除 </el-button>
               </el-space>
             </div>
@@ -168,7 +168,7 @@ const isActive = (value: any) => {
               </template>
             </el-table-column>
             <el-table-column label="用户账号" align="center" prop="username" width="116" />
-            <el-table-column label="所属机构/部门" align="center" prop="depna" width="200" />
+            <el-table-column label="所属组织" align="center" prop="orgna" width="200" />
             <el-table-column label="手机号码" align="center" prop="monum" width="120" />
             <el-table-column label="状态" align="center" width="82">
               <template #default="scope">

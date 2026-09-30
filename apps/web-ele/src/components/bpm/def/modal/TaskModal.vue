@@ -71,7 +71,7 @@ const closeModal = () => {
 	state.isShow = false;
 };
 
-//region a 左侧部门树点击
+//region a 左侧组织树点击
 const nodeClick = async (node: any) => {
 	if(node){
 		state.tabna = node.name;

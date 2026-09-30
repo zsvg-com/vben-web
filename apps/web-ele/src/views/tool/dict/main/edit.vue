@@ -5,7 +5,7 @@ import { modalSave, reset } from '#/utils/page/edit';
 const emits = defineEmits(['close']);
 
 const state = reactive({
-  url: '/tool/dict/main',
+  url: '/tool/dict',
   show: false,
   form: {} as any,
 });

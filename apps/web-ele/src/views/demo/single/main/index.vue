@@ -6,7 +6,7 @@ import { listDelete, listItemDelete, listQuery, listSelect } from '#/utils/page/
 import DrawerEdit from './edit.vue';
 
 const state = reactive({
-  url: '/demo/single/main',
+  url: '/demo/single',
   loading: false,
   ids: [],
   form: {

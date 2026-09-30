@@ -57,7 +57,7 @@ export function ossDownload(
   ossId: ID,
   onDownloadProgress?: AxiosRequestConfig['onDownloadProgress'],
 ) {
-  return requestClient.get<Blob>(`/tool/oss/main/show?id=${ossId}`, {
+  return requestClient.get<Blob>(`/tool/oss/show?id=${ossId}`, {
     responseType: 'blob',
     timeout: 30 * 1000,
     isTransformResponse: false,

@@ -120,17 +120,19 @@ export const useAuthStore = defineStore('auth', () => {
     if (!backUserInfo) {
       throw new Error('获取用户信息失败.');
     }
-    const { permissions = [], roles = [], user } = backUserInfo;
+    const { perms = [], roles = [], user } = backUserInfo;
     /**
      * 从后台user -> vben user转换
      */
     const userInfo: UserInfo = {
       avatar: user.avatar ?? '',
-      permissions,
-      realName: user.nickName,
+      permissions: perms,
+      realName: user.nicna,
       roles,
-      userId: user.userId,
-      username: user.userName,
+      userId: user.useid,
+      username: user.usena,
+      orgid: user.orgid,
+      orgna: user.orgna,
       email: user.email ?? '',
     };
     userStore.setUserInfo(userInfo);

@@ -6,7 +6,7 @@ const emits = defineEmits(['close']);
 
 const formRef = ref();
 const state = reactive({
-  url: '/demo/single/cate',
+  url: '/demo/singlec',
   show: false,
   form: {} as any,
 });

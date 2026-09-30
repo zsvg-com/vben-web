@@ -7,7 +7,7 @@ import { listDelete, listItemDelete, listQuery, listSelect } from '#/utils/page/
 import DrawerEdit from './edit.vue';
 
 const state = reactive({
-  url: '/demo/link/main',
+  url: '/demo/link',
   loading: false,
   ids: [],
   form: {
@@ -42,7 +42,7 @@ const editClose = async () => {
   <Page auto-content-height>
     <div class="flex h-full gap-[8px]">
       <div class="w-[260px]">
-        <EditTree @node-click="nodeClick" url="/demo/link/cate" tip="XX分类" />
+        <EditTree @node-click="nodeClick" url="/demo/linkc" tip="XX分类" />
       </div>
       <el-card style="height: 100%" body-style="height: 100%" class="box-card flex-1 overflow-hidden">
         <template #header>

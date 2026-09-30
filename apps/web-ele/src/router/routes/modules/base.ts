@@ -12,20 +12,12 @@ const routes: RouteRecordRaw[] = [
     path: '/sys',
     children: [
       {
-        name: 'SysCorp',
-        path: '/sys/corp',
-        component: () => import('#/views/sys/corp/index.vue'),
-        meta: {
-          title: '公司管理',
-        },
-      },
-      {
-        name: 'SysDept',
-        path: '/sys/dept',
-        component: () => import('#/views/sys/dept/index.vue'),
+        name: 'SysOrg',
+        path: '/sys/org',
+        component: () => import('#/views/sys/org/index.vue'),
         meta: {
           // affixTab: true,
-          title: '部门管理',
+          title: '组织管理',
         },
       },
       {
@@ -126,6 +118,14 @@ const routes: RouteRecordRaw[] = [
           title: '通知公告',
         },
       },
+      {
+        name: 'SysTenant',
+        path: '/sys/tenant',
+        component: () => import('#/views/sys/tenant/index.vue'),
+        meta: {
+          title: '租户管理',
+        },
+      },
     ],
   },
   {
@@ -137,24 +137,24 @@ const routes: RouteRecordRaw[] = [
     path: '/mon',
     children: [
       {
-        name: 'MonOnlineUser',
-        path: '/mon/online/user',
+        name: 'MonOnline',
+        path: '/mon/online',
         component: () => import('#/views/mon/online/user/index.vue'),
         meta: {
           title: '在线用户',
         },
       },
       {
-        name: 'MonLoginLog',
-        path: '/mon/login/log',
+        name: 'MonLogin',
+        path: '/mon/login',
         component: () => import('#/views/mon/login/log/index.vue'),
         meta: {
           title: '登录日志',
         },
       },
       {
-        name: 'MonOperLog',
-        path: '/mon/oper/log',
+        name: 'MonOper',
+        path: '/mon/oper',
         component: () => import('#/views/mon/oper/log/index.vue'),
         meta: {
           title: '操作日志',
@@ -177,16 +177,16 @@ const routes: RouteRecordRaw[] = [
         },
       },
       {
-        name: 'MonJobMain',
-        path: '/mon/job/main',
+        name: 'MonJob',
+        path: '/mon/job',
         component: () => import('#/views/mon/job/main/index.vue'),
         meta: {
           title: '定时任务',
         },
       },
       {
-        name: 'MonJobLog',
-        path: '/mon/job/log',
+        name: 'MonJobl',
+        path: '/mon/jobl',
         component: () => import('#/views/mon/job/log/index.vue'),
         meta: {
           title: '任务日志',

@@ -44,7 +44,7 @@ const submit = () => {
   userRef.value?.validate(async (valid: boolean) => {
     if (valid) {
       // await userProfileUpdate(state.form);
-      await requestClient.putWithMsg<void>('/system/user/profile', state.form);
+      await requestClient.putWithMsg<void>('/pub/profile', state.form);
     }
   });
 };

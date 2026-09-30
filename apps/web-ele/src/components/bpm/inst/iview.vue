@@ -417,43 +417,43 @@ const refChange = (id: any) => {
   }
 };
 
-// region -----组织架构逻辑-----
-const orgModal = ref();
+// region -----系统参与者逻辑-----
+const actorModal = ref();
 const cdata = reactive({}) as any;
 
 const tumanModal = () => {
-  orgModal.value.open({
+  actorModal.value.open({
     opener: 'tuman',
-    orgType: 6,
+    actorType: 6,
     selectMode: 1,
   });
 };
 
 const comenModal = () => {
-  orgModal.value.open({
+  actorModal.value.open({
     opener: 'comen',
-    orgType: 6,
+    actorType: 6,
     selectMode: 2,
-    orgs: toRaw(form.value.comen),
+    actors: toRaw(form.value.comen),
   });
 };
 
-const closeOrgModal = (data: any) => {
+const closeActorModal = (data: any) => {
   if (data.opener === 'tuman') {
-    if (data.orgs && data.orgs.length > 0) {
+    if (data.actors && data.actors.length > 0) {
       form.value.tuman = {};
-      form.value.tuman = { id: data.orgs[0].id, name: data.orgs[0].name };
-      form.value.tuuid = data.orgs[0].id;
+      form.value.tuman = { id: data.actors[0].id, name: data.actors[0].name };
+      form.value.tuuid = data.actors[0].id;
     } else {
       form.value.tuman = null;
       form.value.tuuid = null;
     }
   } else if (data.opener === 'comen') {
-    if (data.orgs && data.orgs.length > 0) {
-      form.value.comen = data.orgs;
+    if (data.actors && data.actors.length > 0) {
+      form.value.comen = data.actors;
       form.value.coids = '';
-      for (const org of data.orgs) {
-        form.value.coids += `${org.id};`;
+      for (const actor of data.actors) {
+        form.value.coids += `${actor.id};`;
       }
       if (form.value.coids !== '') {
         form.value.coids = form.value.coids.slice(0, Math.max(0, form.value.coids.length - 1));
@@ -699,7 +699,7 @@ const nodeModalRef = ref();
         <div class="canvas" ref="canvasRef"></div>
       </div>
     </div>
-    <OrgModal ref="orgModal" @close="closeOrgModal" />
+    <ActorModal ref="actorModal" @close="closeActorModal" />
     <!--      <Pmodal ref="pmodal" @close="closePmodal" />-->
   </el-form>
 </template>

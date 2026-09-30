@@ -4,7 +4,7 @@ import { useTabs } from '@vben/hooks';
 import { VbenIcon } from '@vben/icons';
 
 import { requestClient } from '#/api/request';
-import OrgModal from '#/components/sys/OrgModal.vue';
+import ActorModal from '#/components/sys/ActorModal.vue';
 import { tabSave } from '#/utils/page/edit';
 import { handleTree } from '#/utils/ruoyi';
 
@@ -19,6 +19,7 @@ const rdata = reactive({} as any);
 const { form } = toRefs(state);
 const activeName = ref('tab1');
 const permTableRef = ref();
+const orgTreeRef = ref();
 const treeProps = reactive({
   checkStrictly: true,
 });
@@ -29,6 +30,8 @@ onMounted(async () => {
   formRef?.value?.clearValidate();
   const perms = await requestClient.get(`/sys/role/perms`);
   rdata.perms = handleTree(perms);
+  rdata.orgs = await requestClient.get(`/sys/org/tree`);
+
   if (id) {
     await nextTick(() => {
       perms.forEach((row: any) => {
@@ -39,6 +42,7 @@ onMounted(async () => {
           }
         }
       });
+      orgTreeRef.value.setCheckedKeys(form.value.orgids);
     });
   }
 });
@@ -50,6 +54,11 @@ const save = async () => {
   for (const menu of selectedMenus) {
     form.value.menus.push(menu.id);
   }
+  form.value.orgids = [];
+  const selectedOrgs = orgTreeRef.value.getCheckedNodes();
+  for (const org of selectedOrgs) {
+    form.value.orgids.push(org.id);
+  }
   const back = await tabSave({
     formRef: formRef.value,
     state,
@@ -60,25 +69,25 @@ const save = async () => {
 };
 
 // region a 包含成员逻辑
-const orgModal = ref();
+const actorModal = ref();
 
-const openOrgsModal = () => {
-  orgModal.value.open({
-    orgType: 15,
+const openActorsModal = () => {
+  actorModal.value.open({
+    actorType: 15,
     selectMode: 2,
-    orgs: toRaw(form.value.orgs),
+    actors: toRaw(form.value.actors),
   });
 };
 
-const closeOrgModal = (data: any) => {
-  form.value.orgs = data.orgs;
+const closeActorModal = (data: any) => {
+  form.value.actors = data.actors;
 };
 
-const orgsName = computed(() => {
+const actorsName = computed(() => {
   let names = '';
-  if (form.value.orgs && form.value.orgs.length > 0) {
-    for (const org of form.value.orgs) {
-      names += `${org.name}；`;
+  if (form.value.actors && form.value.actors.length > 0) {
+    for (const actor of form.value.actors) {
+      names += `${actor.name}；`;
     }
   }
   return names;
@@ -112,7 +121,7 @@ const orgsName = computed(() => {
                 <el-switch v-model="form.avtag" />
               </el-form-item>
               <el-form-item label="包含成员：">
-                <el-input type="textarea" placeholder="这里可以选择用户，部门，岗位，群组。权限都会生效" :rows="4" v-model="orgsName" readonly @click="openOrgsModal" />
+                <el-input type="textarea" placeholder="这里可以选择组织，用户，岗位，群组。权限都会生效" :rows="4" v-model="actorsName" readonly @click="openActorsModal" />
               </el-form-item>
               <el-form-item label="角色类型：" style="width: 50%">
                 <el-select v-model="form.type">
@@ -123,15 +132,8 @@ const orgsName = computed(() => {
                   <el-option :value="5" label="菜单与接口角色" />
                 </el-select>
               </el-form-item>
-              <el-form-item label="数据权限：" style="width: 50%">
-                <el-select v-model="form.scope" clearable>
-                  <el-option :value="1" label="全部数据权限" />
-                  <el-option :value="2" label="自定数据权限" />
-                  <el-option :value="3" label="本部门数据权限" />
-                  <el-option :value="4" label="本部门及以下数据权限" />
-                  <el-option :value="5" label="仅本人数据权限" />
-                  <el-option :value="6" label="部门及以下或本人数据权限" />
-                </el-select>
+              <el-form-item label="角色标识：" prop="label" :rules="[{ required: true, message: '角色标识不能为空' }]" style="width: 50%">
+                <el-input v-model="form.label" />
               </el-form-item>
               <el-form-item label="备注：" style="width: 100%">
                 <el-input style="font-family: 'Courier New', Helvetica, Arial, sans-serif; font-size: 16px" type="textarea" :rows="3" v-model="form.notes" />
@@ -151,7 +153,7 @@ const orgsName = computed(() => {
                 </el-form-item>
               </div>
             </el-tab-pane>
-            <el-tab-pane label="权限分配" name="tab2">
+            <el-tab-pane label="菜单与接口权限" name="tab2">
               <el-table ref="permTableRef" :tree-props="treeProps" :data="rdata.perms" style="width: 100%; margin-bottom: 20px" row-key="id" border default-expand-all>
                 <el-table-column type="selection" width="46" align="center" />
                 <el-table-column prop="name" label="菜单名称" width="160" />
@@ -177,10 +179,25 @@ const orgsName = computed(() => {
                 </el-table-column>
               </el-table>
             </el-tab-pane>
+            <el-tab-pane label="数据权限" name="tab3">
+              <el-form-item label="数据权限类型：" style="width: 100%">
+                <el-select v-model="form.scope" clearable>
+                  <el-option :value="1" label="仅本人数据权限" />
+                  <el-option :value="2" label="本组织数据权限" />
+                  <el-option :value="4" label="本组织及以下数据权限" />
+                  <el-option :value="8" label="本组织及以下或本人数据权限" />
+                  <el-option :value="16" label="自定义数据权限" />
+                  <el-option :value="32" label="全部数据权限" />
+                </el-select>
+              </el-form-item>
+              <el-form-item label="自定义范围：" style="width: 100%" v-show="form.scope === 16">
+                <el-tree ref="orgTreeRef" style="min-width: 600px" :data="rdata.orgs" show-checkbox default-expand-all node-key="id" highlight-current :props="{ label: 'name' }" />
+              </el-form-item>
+            </el-tab-pane>
           </el-tabs>
         </el-form>
       </div>
     </el-card>
-    <OrgModal ref="orgModal" @close="closeOrgModal" />
+    <ActorModal ref="actorModal" @close="closeActorModal" />
   </Page>
 </template>

@@ -8,7 +8,7 @@ import { tabSave } from '#/utils/page/edit';
 const formRef = ref();
 
 const state = reactive({
-  url: '/bpm/todo/main',
+  url: '/bpm/todo',
   show: true,
   form: { avtag: true } as any,
 });

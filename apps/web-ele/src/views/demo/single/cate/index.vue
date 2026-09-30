@@ -6,7 +6,7 @@ import { treeItemDelete, treeQuery } from '#/utils/page/tree';
 import DrawerEdit from './edit.vue';
 
 const state = reactive({
-  url: '/demo/single/cate',
+  url: '/demo/singlec',
   list: [] as any,
   form: { name: '' } as any,
 });

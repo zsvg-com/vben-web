@@ -1,6 +1,6 @@
 <template>
   <div>
-    <OrgModal ref="orgModal" @close="closeOrgModal" />
+    <ActorModal ref="actorModal" @close="closeActorModal" />
     <el-dialog v-model="state.isShow" :title="state.title" width="600px" draggable>
       <div style="height: 500px">
         <el-form ref="formRef" :model="form" label-width="140px">
@@ -28,7 +28,7 @@
 
 <script lang="ts" setup>
 import { defineExpose, reactive, toRefs } from 'vue';
-import OrgModal from '/@/comps/sys/OrgModal.vue';
+import ActorModal from '/@/comps/sys/ActorModal.vue';
 
 const state = reactive({
   isShow: false,

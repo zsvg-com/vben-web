@@ -4,7 +4,7 @@ import { computed, defineExpose, reactive, ref, toRaw, toRefs } from 'vue';
 import { buildUUID } from '@vben/utils';
 
 import { requestClient } from '#/api/request';
-import OrgModal from '#/components/sys/OrgModal.vue';
+import ActorModal from '#/components/sys/ActorModal.vue';
 
 import FuncModal from './func.vue';
 
@@ -146,8 +146,8 @@ const closeModal = () => {
 };
 
 const cdata = reactive({}) as any;
-// region -----组织架构逻辑-----
-const orgModal = ref();
+// region -----成员逻辑-----
+const actorModal = ref();
 const funcModal = ref();
 
 const hatypChange = () => {
@@ -155,20 +155,20 @@ const hatypChange = () => {
 };
 const hamenModal = () => {
   if (state.form.hatyp === '1') {
-    orgModal.value.open({
+    actorModal.value.open({
       opener: 'hamen',
-      orgType: 6,
+      actorType: 6,
       selectMode: 2,
-      orgs: toRaw(form.value.hamen),
+      actors: toRaw(form.value.hamen),
     });
   } else if (state.form.hatyp === '2') {
     funcModal.value.open({});
   }
 };
 
-const closeOrgModal = (data: any) => {
+const closeActorModal = (data: any) => {
   if (data.opener === 'hamen') {
-    form.value.hamen = data.orgs && data.orgs.length > 0 ? data.orgs : null;
+    form.value.hamen = data.actors && data.actors.length > 0 ? data.actors : null;
     if (form.value.name === '审批节点' || form.value.name === '') {
       let names = '';
       if (form.value.hamen && form.value.hamen.length > 0) {
@@ -302,7 +302,7 @@ const addEvent = () => {
 
 <template>
   <div>
-    <OrgModal ref="orgModal" @close="closeOrgModal" />
+    <ActorModal ref="actorModal" @close="closeActorModal" />
     <FuncModal ref="funcModal" @close="closeFuncModal" />
     <el-dialog v-model="state.isShow" :title="state.title" width="600px" draggable>
       <div style="height: 500px">
@@ -314,7 +314,7 @@ const addEvent = () => {
               </el-form-item>
               <el-form-item label="审批人类型：" v-show="cdata.show1 || cdata.show2">
                 <el-radio-group v-model="form.hatyp" @change="hatypChange">
-                  <el-radio label="1">从组织架构选择</el-radio>
+                  <el-radio label="1">从系统成员选择</el-radio>
                   <el-radio label="2">使用公式定义器</el-radio>
                 </el-radio-group>
               </el-form-item>

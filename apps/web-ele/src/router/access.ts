@@ -74,7 +74,7 @@ function backMenuToVbenMenu(
 
       // 需要处理根目录为内嵌的情况 不会带InnerLink
       if (/^https?:\/\//.test(menu.children[0].path)) {
-        menu.children[0].component = 'InnerLink';
+        menu.children[0].comp = 'InnerLink';
         menu.children[0].path = menu.children[0].path
           .replaceAll(/^https?:\/\//g, '')
           .replaceAll('/#/', '')
@@ -88,7 +88,7 @@ function backMenuToVbenMenu(
       menu.meta = menu.children[0].meta;
       // 由于在一级路由 父级路径需要加上/
       menu.path = `/${path}`;
-      menu.component = 'RootMenu';
+      menu.comp = 'RootMenu';
       // 将子路径设置为''
       menu.children[0].path = '';
     }
@@ -97,14 +97,14 @@ function backMenuToVbenMenu(
     // 正则判断是否为http://或者https://开头
     if (
       /^https?:\/\//.test(menu.path) &&
-      (menu.component === 'Layout' || menu.component === 'ParentView')
+      (menu.comp === 'Layout' || menu.comp === 'ParentView')
     ) {
-      menu.component = 'Link';
+      menu.comp = 'Link';
     }
 
     // 内嵌iframe 组件为InnerLink
-    if (menu.meta?.link && menu.component === 'InnerLink') {
-      menu.component = 'IFrameView';
+    if (menu.meta?.link && menu.comp === 'InnerLink') {
+      menu.comp = 'IFrameView';
     }
 
     /**
@@ -117,13 +117,13 @@ function backMenuToVbenMenu(
 
     // 创建vben路由对象
     const vbenRoute: RouteRecordStringComponent = {
-      component: menu.component,
+      component: menu.comp,
       meta: {
         // 当前路由不在菜单显示 但是可以通过链接访问
         // 不可访问的路由由后端控制隐藏(不返回对应路由)
-        hideInMenu: menu.hidden,
+        hideInMenu: !menu.shtag,
         icon: menu.meta?.icon,
-        keepAlive: !menu.meta?.noCache,
+        keepAlive: menu.meta?.catag,
         title: menu.meta?.title,
       },
       name: menu.name,
@@ -142,9 +142,9 @@ function backMenuToVbenMenu(
     }
 
     // 添加路由参数信息
-    if (menu.query) {
+    if (menu.param) {
       try {
-        const query = JSON.parse(menu.query);
+        const query = JSON.parse(menu.param);
         vbenRoute.meta && (vbenRoute.meta.query = query);
       } catch {
         console.error('错误的路由参数类型, 必须为[json]格式');
@@ -154,7 +154,7 @@ function backMenuToVbenMenu(
     /**
      * 处理不同组件
      */
-    switch (menu.component) {
+    switch (menu.comp) {
       /**
        * iframe内嵌
        */
@@ -213,7 +213,7 @@ function backMenuToVbenMenu(
        * 其他自定义组件 如system/user/index 拼接/
        */
       default: {
-        vbenRoute.component = `/${menu.component}`;
+        vbenRoute.component = `/${menu.comp}`;
         break;
       }
     }

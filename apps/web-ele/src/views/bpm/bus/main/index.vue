@@ -8,7 +8,7 @@ import TmplModal from '#/views/bpm/bus/tmpl/select.vue';
 import { emitter } from './mitt';
 
 const state = reactive({
-  url: '/bpm/bus/main',
+  url: '/bpm/bus',
   loading: false,
   ids: [],
   form: {
@@ -88,7 +88,7 @@ const closeFlowTmplModal = (item: any) => {
   <Page auto-content-height>
     <div class="flex h-full gap-[8px]">
       <div class="w-[260px]">
-        <CateTree @node-click="nodeClick" url="/bpm/bus/tmpl/tree" tip="模板名称" />
+        <CateTree @node-click="nodeClick" url="/bpm/bust/tree" tip="模板名称" />
       </div>
       <el-card style="height: 100%" body-style="height: 100%" class="box-card flex-1 overflow-hidden">
         <template #header>

@@ -6,7 +6,7 @@ import { listDelete, listQuery, listSelect } from '#/utils/page/list';
 import DrawerView from './view.vue';
 
 const state = reactive({
-  url: '/mon/job/log',
+  url: '/mon/jobl',
   loading: false,
   ids: [],
   form: {

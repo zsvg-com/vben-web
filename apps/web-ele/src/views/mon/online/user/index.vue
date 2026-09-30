@@ -7,7 +7,7 @@ import { requestClient } from '#/api/request';
 import { renderBrowserIcon, renderOsIcon } from '#/utils/render';
 
 const state = reactive({
-  url: '/mon/online/user',
+  url: '/mon/online',
   loading: true,
   ids: [],
   form: {
@@ -76,7 +76,7 @@ const kick = async (row: any) => {
         <el-table-column label="#" type="index" width="50" align="center" />
         <el-table-column label="用户账号" prop="usena" width="110" min-width="110" />
         <el-table-column label="登录平台" prop="detyp" width="86">PC</el-table-column>
-        <el-table-column label="部门名称" prop="depna" width="150" min-width="150" />
+        <el-table-column label="组织名称" prop="orgna" width="150" min-width="150" />
         <el-table-column label="IP地址" prop="ip" />
         <el-table-column label="IP地点" prop="loginLocation" />
         <el-table-column label="系统" prop="os" width="150">

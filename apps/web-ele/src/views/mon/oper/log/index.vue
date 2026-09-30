@@ -9,7 +9,7 @@ import DrawerView from './view.vue';
 const { sys_oper_type } = toRefs<any>(useDict('sys_oper_type'));
 
 const state = reactive({
-  url: '/mon/oper/log',
+  url: '/mon/oper',
   loading: false,
   ids: [],
   form: {

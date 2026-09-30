@@ -11,34 +11,34 @@ const routes: RouteRecordRaw[] = [
     children: [
       {
         name: 'BpmBusCate',
-        path: '/bpm/bus/cate',
+        path: '/bpm/busc',
         component: () => import('#/views/bpm/bus/cate/index.vue'),
         meta: {
           title: '流程分类',
         },
       },
       {
-        name: 'BpmBusTmpl',
-        path: '/bpm/bus/tmpl',
+        name: 'BpmBust',
+        path: '/bpm/bust',
         component: () => import('#/views/bpm/bus/tmpl/index.vue'),
         meta: {
           title: '流程模板',
         },
       },
       {
-        name: 'BpmBusTmplEdit',
-        path: '/bpm/bus/tmpl/edit',
+        name: 'BpmBustEdit',
+        path: '/bpm/bust/edit',
         component: () => import('#/views/bpm/bus/tmpl/edit.vue'),
         meta: {
           title: '流程模板编辑',
           hideInMenu: true,
           keepAlive: true,
-          activePath: '/bpm/bus/tmpl',
+          activePath: '/bpm/bust',
         },
       },
       {
-        name: 'BpmBusMain',
-        path: '/bpm/bus/main',
+        name: 'BpmBus',
+        path: '/bpm/bus',
         component: () => import('#/views/bpm/bus/main/index.vue'),
         meta: {
           title: '流程清单',
@@ -46,25 +46,25 @@ const routes: RouteRecordRaw[] = [
         },
       },
       {
-        name: 'BpmBusMainEdit',
-        path: '/bpm/bus/main/edit',
+        name: 'BpmBusEdit',
+        path: '/bpm/bus/edit',
         component: () => import('#/views/bpm/bus/main/edit.vue'),
         meta: {
           title: '流程编辑',
           hideInMenu: true,
           keepAlive: true,
-          activePath: '/bpm/bus/main',
+          activePath: '/bpm/bus',
         },
       },
       {
-        name: 'BpmBusMainView',
-        path: '/bpm/bus/main/view',
+        name: 'BpmBusView',
+        path: '/bpm/bus/view',
         component: () => import('#/views/bpm/bus/main/view.vue'),
         meta: {
           title: '流程查看',
           hideInMenu: true,
           keepAlive: true,
-          activePath: '/bpm/bus/main',
+          activePath: '/bpm/bus',
         },
       },
       {
@@ -76,27 +76,27 @@ const routes: RouteRecordRaw[] = [
         },
       },
       {
-        name: 'BpmOrgTree',
-        path: '/bpm/org/tree',
-        component: () => import('#/views/bpm/org/tree/index.vue'),
+        name: 'BpmRoleTree',
+        path: '/bpm/role',
+        component: () => import('#/views/bpm/role/tree/index.vue'),
         meta: {
-          title: '流程组织',
+          title: '流程角色',
         },
       },
       {
-        name: 'BpmOrgNode',
-        path: '/bpm/org/node',
-        component: () => import('#/views/bpm/org/node/index.vue'),
+        name: 'BpmRoleNode',
+        path: '/bpm/role/node',
+        component: () => import('#/views/bpm/role/node/index.vue'),
         meta: {
-          title: '组织节点',
+          title: '流程角色节点',
           hideInMenu: true,
           keepAlive: true,
-          activePath: '/bpm/org/node',
+          activePath: '/bpm/role/node',
         },
       },
       {
-        name: 'BpmOrgTree2',
-        path: '/bpm/org/tree2',
+        name: 'BpmRoleTree2',
+        path: '/bpm/role/tree2',
         component: () => import('#/views/bpm/todo/index2.vue'),
         meta: {
           title: '待办测试',

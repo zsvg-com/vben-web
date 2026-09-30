@@ -30,6 +30,14 @@ interface BasicUserInfo {
    * 用户名
    */
   username: string;
+  /**
+   * 组织id
+   */
+  orgid: string;
+  /**
+   * 组织名称
+   */
+  orgna: string;
 }
 
 interface AccessState {

@@ -4,7 +4,7 @@ import { Page } from '@vben/common-ui';
 import { listDelete, listItemDelete, listQuery, listSelect } from '#/utils/page/list';
 
 const state = reactive({
-  url: '/tool/oss/main',
+  url: '/tool/oss',
   loading: false,
   ids: [],
   form: {
@@ -15,7 +15,7 @@ const state = reactive({
   rows: [],
   total: 0,
   preview: true,
-  localShow: 'ass/oss/main/show?token=',
+  localShow: 'ass/oss/show?token=',
 });
 
 onMounted(async () => {

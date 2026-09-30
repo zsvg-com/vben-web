@@ -45,8 +45,8 @@ const poetrySrc = computed(() => {
           <el-descriptions-item label="账号：">{{ profile.user.userName }}</el-descriptions-item>
           <el-descriptions-item label="手机号码：">{{ profile.user.phonenumber || '未绑定手机号' }} </el-descriptions-item>
           <el-descriptions-item label="邮箱：">{{ profile.user.email || '未绑定邮箱' }} </el-descriptions-item>
-          <el-descriptions-item label="部门：">
-            <el-tag style="margin-right: 10px">{{ profile.user.deptName ?? '未分配部门' }}</el-tag>
+          <el-descriptions-item label="组织：">
+            <el-tag style="margin-right: 10px">{{ profile.user.orgna ?? '未分配组织' }}</el-tag>
             <el-tag v-if="profile.postGroup">{{ profile.postGroup }}</el-tag>
           </el-descriptions-item>
           <el-descriptions-item label="上次登录："> {{ profile.user.loginDate }} </el-descriptions-item>

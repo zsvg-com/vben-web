@@ -4,7 +4,7 @@ import { Page } from '@vben/common-ui';
 import { listDelete, listItemDelete, listQuery, listSelect } from '#/utils/page/list';
 
 const state = reactive({
-  url: '/bpm/todo/main',
+  url: '/bpm/todo',
   loading: false,
   ids: [],
   form: {
@@ -19,11 +19,11 @@ const state = reactive({
 const router = useRouter();
 
 function handleAdd() {
-  router.push('/bpm/todo/main/edit');
+  router.push('/bpm/todo/edit');
 }
 
 function handleEdit(row: any) {
-  router.push({ path: '/bpm/todo/main/edit', query: { id: row.id } });
+  router.push({ path: '/bpm/todo/edit', query: { id: row.id } });
 }
 
 onMounted(async () => {

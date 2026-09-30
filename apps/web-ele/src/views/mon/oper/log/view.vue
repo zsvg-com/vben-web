@@ -3,7 +3,7 @@ import { requestClient } from '#/api/request';
 import { renderJsonPreview } from '#/utils/render';
 
 const state = reactive({
-  url: '/mon/oper/log',
+  url: '/mon/oper',
   show: false,
   form: { avtag: true } as any,
 });
@@ -22,7 +22,7 @@ const actionInfo = computed(() => {
   if (!form.value) {
     return '-';
   }
-  return `账号: ${form.value.opuna} / ${form.value.opdna ?? '未知部门'} / ${form.value.opip} / ${form.value.oploc}`;
+  return `账号: ${form.value.opuna} / ${form.value.opdna ?? '未知组织'} / ${form.value.opip} / ${form.value.oploc}`;
 });
 </script>
 

@@ -13,26 +13,26 @@ export interface Role {
 
 export interface User {
   avatar: string;
-  createTime: string;
-  deptId: number;
-  deptName: string;
+  crtim: string;
+  orgid: number;
+  orgna: string;
   email: string;
-  loginDate: string;
-  loginIp: string;
-  nickName: string;
-  phonenumber: string;
-  remark: string;
+  lotim: string;
+  loip: string;
+  nicna: string;
+  monum: string;
+  notes: string;
   roles: Role[];
   gender: string;
-  status: string;
-  tenantId: string;
-  userId: number;
-  userName: string;
-  userType: string;
+  avtag: string;
+  tenid: string;
+  useid: number;
+  usena: string;
+  usety: string;
 }
 
 export interface UserInfoResp {
-  permissions: string[];
+  perms: string[];
   roles: string[];
   user: User;
 }
@@ -42,6 +42,7 @@ export interface UserInfoResp {
  * 存在返回null的情况(401) 不会抛出异常 需要手动抛异常
  */
 export async function getUserInfoApi() {
-  return requestClient.get<null | UserInfoResp>('/system/user/getInfo');
+  return requestClient.get<null | UserInfoResp>('/pub/user');
+  // return requestClient.get<null | UserInfoResp>('/system/user/getInfo');
   // return requestClient.get<null | UserInfoResp>('/user/info');
 }

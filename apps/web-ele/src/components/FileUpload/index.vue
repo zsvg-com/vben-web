@@ -24,7 +24,7 @@ const emit = defineEmits(['update:modelValue']);
 const number = ref(0);
 const uploadList = ref<any[]>([]);
 
-const uploadFileUrl = ref(import.meta.env.VITE_GLOB_API_URL + '/tool/oss/main/upload'); // 上传文件服务器地址
+const uploadFileUrl = ref(import.meta.env.VITE_GLOB_API_URL + '/tool/oss/upload'); // 上传文件服务器地址
 
 const headers = ref(globalHeaders());
 

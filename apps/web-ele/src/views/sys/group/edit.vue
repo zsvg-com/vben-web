@@ -2,7 +2,7 @@
 import { ref } from 'vue';
 
 import { requestClient } from '#/api/request';
-import OrgModal from '#/components/sys/OrgModal.vue';
+import ActorModal from '#/components/sys/ActorModal.vue';
 import { drawerSave } from '#/utils/page/edit';
 
 const emits = defineEmits(['close']);
@@ -39,25 +39,25 @@ const save = async () => {
 };
 
 // region a 包含成员逻辑
-const orgModal = ref();
+const actorModal = ref();
 
-const openOrgsModal = () => {
-  orgModal.value.open({
-    orgType: 7,
+const openActorsModal = () => {
+  actorModal.value.open({
+    actorType: 7,
     selectMode: 2,
-    orgs: toRaw(form.value.members),
+    actors: toRaw(form.value.members),
   });
 };
 
-const closeOrgModal = (data: any) => {
-  form.value.members = data.orgs;
+const closeActorModal = (data: any) => {
+  form.value.members = data.actors;
 };
 
-const orgsName = computed(() => {
+const actorsName = computed(() => {
   let names = '';
   if (form.value.members && form.value.members.length > 0) {
-    for (const org of form.value.members) {
-      names += `${org.name}；`;
+    for (const member of form.value.members) {
+      names += `${member.name}；`;
     }
   }
   return names;
@@ -69,7 +69,7 @@ const orgsName = computed(() => {
   <el-drawer v-model="state.show" size="40%">
     <template #header>
       <h4>群组</h4>
-      <OrgModal ref="orgModal" @close="closeOrgModal" />
+      <ActorModal ref="actorModal" @close="closeActorModal" />
     </template>
     <template #default>
       <el-form ref="formRef" :model="form" label-width="140px">
@@ -89,7 +89,7 @@ const orgsName = computed(() => {
           <el-switch v-model="form.avtag" />
         </el-form-item>
         <el-form-item label="包含成员">
-          <el-input type="textarea" :rows="4" v-model="orgsName" readonly @click="openOrgsModal" />
+          <el-input type="textarea" :rows="4" v-model="actorsName" readonly @click="openActorsModal" />
         </el-form-item>
         <el-form-item label="备注" prop="notes">
           <el-input v-model="form.notes" :rows="2" type="textarea" />

@@ -1,6 +1,4 @@
 <script setup lang="ts">
-import type { OssFile } from '#/api/system/oss/model';
-
 import { Page } from '@vben/common-ui';
 import { $t } from '@vben/locales';
 
@@ -11,7 +9,7 @@ import { downloadByData } from '#/utils/file/download';
 import { listDelete, listItemDelete, listQuery, listSelect } from '#/utils/page/list';
 
 const state = reactive({
-  url: '/tool/oss/main',
+  url: '/tool/oss',
   loading: false,
   ids: [],
   form: {
@@ -21,7 +19,7 @@ const state = reactive({
   multiple: true,
   rows: [],
   total: 0,
-  localShow: `${import.meta.env.VITE_GLOB_API_URL}/tool/oss/main/show`,
+  localShow: `${import.meta.env.VITE_GLOB_API_URL}/tool/oss/show`,
 });
 
 onMounted(async () => {

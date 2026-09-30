@@ -54,8 +54,8 @@ const MemberSelectDragRule: DragRule = {
       },
       {
         type: 'input',
-        title: t?.('deptId') || '部门ID',
-        field: 'deptId',
+        title: t?.('orgid') || '组织ID',
+        field: 'orgid',
       },
     ];
   },

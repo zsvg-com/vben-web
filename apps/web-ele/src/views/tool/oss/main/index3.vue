@@ -10,7 +10,7 @@ import { downloadByData } from '#/utils/file/download';
 import { listDelete, listItemDelete, listQuery, listSelect } from '#/utils/page/list';
 
 const state = reactive({
-  url: '/tool/oss/main',
+  url: '/tool/oss',
   loading: false,
   ids: [],
   form: {

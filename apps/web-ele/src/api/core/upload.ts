@@ -35,7 +35,7 @@ export function uploadApi(
 ) {
   const { onUploadProgress, signal, otherData = {} } = options ?? {};
   return requestClient.upload<UploadResult>(
-    '/resource/oss/upload',
+    '/tool/oss/upload',
     { file, ...otherData },
     { onUploadProgress, signal, timeout: 60_000 },
   );

@@ -4,7 +4,7 @@ import { ref } from 'vue';
 import { buildUUID } from '@vben/utils';
 
 import { requestClient } from '#/api/request';
-import OrgModal from '#/components/sys/OrgModal.vue';
+import ActorModal from '#/components/sys/ActorModal.vue';
 import { drawerSave } from '#/utils/page/edit';
 
 const emits = defineEmits(['close']);
@@ -12,7 +12,7 @@ const emits = defineEmits(['close']);
 const formRef = ref();
 
 const state = reactive({
-  url: '/demo/link/main',
+  url: '/demo/link',
   show: false,
   form: {} as any,
 });
@@ -22,7 +22,7 @@ const { form } = toRefs(state);
 // 暴露open方法给父组件调用
 const open = async (data: any) => {
   state.form = data && data.id ? await requestClient.get(`${state.url}/info/${data.id}`) : { avtag: true, items: [], catid: data.catid };
-  rdata.cates = await requestClient.get(`/demo/link/cate/tree`);
+  rdata.cates = await requestClient.get(`/demo/linkc/tree`);
   if (state.form.catid === 0 || state.form.catid === '0' || state.form.catid === undefined) {
     delete state.form.catid;
   }
@@ -58,25 +58,25 @@ const addItem = () => {
 // endregion
 
 // region a 包含成员逻辑
-const orgModal = ref();
+const actorModal = ref();
 
-const openOrgsModal = () => {
-  orgModal.value.open({
-    orgType: 15,
+const openActorsModal = () => {
+  actorModal.value.open({
+    actorType: 15,
     selectMode: 2,
-    orgs: toRaw(form.value.orgs),
+    actors: toRaw(form.value.actors),
   });
 };
 
-const closeOrgModal = (data: any) => {
-  form.value.orgs = data.orgs;
+const closeActorModal = (data: any) => {
+  form.value.actors = data.actors;
 };
 
-const orgsName = computed(() => {
+const actorsName = computed(() => {
   let names = '';
-  if (form.value.orgs && form.value.orgs.length > 0) {
-    for (const org of form.value.orgs) {
-      names += `${org.name}；`;
+  if (form.value.actors && form.value.actors.length > 0) {
+    for (const actor of form.value.actors) {
+      names += `${actor.name}；`;
     }
   }
   return names;
@@ -88,7 +88,7 @@ const orgsName = computed(() => {
   <el-drawer v-model="state.show" size="40%">
     <template #header>
       <h4>XX信息维护</h4>
-      <OrgModal ref="orgModal" @close="closeOrgModal" />
+      <ActorModal ref="actorModal" @close="closeActorModal" />
     </template>
     <template #default>
       <el-form ref="formRef" :model="form" label-width="140px" class="zform">
@@ -130,7 +130,7 @@ const orgsName = computed(() => {
           </el-table>
         </el-form-item>
         <el-form-item label="包含成员">
-          <el-input type="textarea" placeholder="中间表测试" :rows="3" v-model="orgsName" readonly @click="openOrgsModal" />
+          <el-input type="textarea" placeholder="中间表测试" :rows="3" v-model="actorsName" readonly @click="openActorsModal" />
         </el-form-item>
         <el-form-item label="XX备注" prop="notes">
           <el-input v-model="form.notes" :rows="3" type="textarea" />

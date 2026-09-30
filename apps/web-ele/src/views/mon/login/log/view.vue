@@ -3,7 +3,7 @@ import { requestClient } from '#/api/request';
 import { renderBrowserIcon, renderOsIcon } from '#/utils/render';
 
 const state = reactive({
-  url: '/mon/login/log',
+  url: '/mon/login',
   show: false,
   form: { avtag: true } as any,
 });

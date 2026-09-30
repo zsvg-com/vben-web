@@ -19,11 +19,11 @@ const open = async (data: any) => {
     state.form = await requestClient.get(`${state.url}/info/${data.id}`);
   } else {
     state.form = { avtag: true };
-    if (data && data.depid) {
-      state.form.depid = data.depid;
+    if (data && data.orgid) {
+      state.form.orgid = data.orgid;
     }
   }
-  rdata.depts = await requestClient.get(`/sys/dept/tree`);
+  rdata.orgs = await requestClient.get(`/sys/org/tree`);
   state.show = true;
   formRef?.value?.clearValidate();
 };
@@ -41,8 +41,8 @@ const save = async () => {
 <template>
   <el-dialog v-model="state.show" title="用户编辑" draggable width="600px">
     <el-form ref="formRef" :model="form" label-width="140px" class="zform">
-      <el-form-item label="所属部门" prop="depid" :rules="[{ required: true, message: '所属部门不能为空' }]">
-        <el-tree-select v-model="form.depid" :data="rdata.depts" :props="{ value: 'id', label: 'name' } as any" value-key="depid" placeholder="选择所属部门" check-strictly />
+      <el-form-item label="所属组织" prop="orgid" :rules="[{ required: true, message: '所属组织不能为空' }]">
+        <el-tree-select v-model="form.orgid" :data="rdata.orgs" :props="{ value: 'id', label: 'name' } as any" value-key="orgid" placeholder="选择所属组织" check-strictly />
       </el-form-item>
       <el-form-item label="用户昵称" prop="name" :rules="[{ required: true, message: '用户昵称不能为空' }]">
         <el-input v-model="form.name" />

@@ -1,8 +1,85 @@
 @tailwind base;
+/* 开始：为TinyMCE内容创建样式保护区 */
 @tailwind components;
 @tailwind utilities;
 
 @layer base {
+  .tinymce-content {
+    /* 恢复所有标题样式 */
+    h1, h2, h3, h4, h5, h6 {
+      font-size: revert;
+      font-weight: revert;
+      margin-top: revert;
+      margin-bottom: revert;
+    }
+    /* 恢复列表样式 */
+    ul, ol {
+      list-style: revert;
+      padding-left: revert;
+      margin-top: revert;
+      margin-bottom: revert;
+    }
+    li {
+      display: revert;
+    }
+    /* 恢复引用块样式 */
+    blockquote {
+      border-left: revert;
+      padding-left: revert;
+      margin-top: revert;
+      margin-bottom: revert;
+      font-style: revert;
+    }
+    /* 恢复表格样式 */
+    table {
+      border-collapse: revert;
+      border-spacing: revert;
+      width: 100%; /* 可选：让表格默认占满容器 */
+      margin-top: 1em;
+      margin-bottom: 1em;
+    }
+    th, td {
+      border: revert;
+      padding: revert;
+      border: 1px solid #d1d5db; /* 关键：明确设置边框（颜色可用 theme('colors.gray.300') 替换） */
+      text-align: start; /* 恢复默认对齐方式 */
+    }
+    th {
+      font-weight: 600; /* 表头加粗 */
+      background-color: #f3f4f6; /* 可选：浅灰色背景突出表头 */
+    }
+    /* 恢复段落和间距 */
+    p {
+      margin-top: revert;
+      margin-bottom: revert;
+    }
+    /* 恢复链接默认样式（蓝色带下划线） */
+    a {
+      color: revert;
+      text-decoration: revert;
+    }
+    /* 恢复文本格式化标签 */
+    strong, b {
+      font-weight: revert;
+    }
+    em, i {
+      font-style: revert;
+    }
+    code {
+      font-family: revert;
+      background-color: revert;
+      padding: revert;
+    }
+    /* 恢复预格式化文本块 */
+    pre {
+      font-family: revert;
+      background-color: revert;
+      padding: revert;
+      margin-top: revert;
+      margin-bottom: revert;
+      overflow: revert;
+    }
+  }
   *,
   ::after,
   ::before {

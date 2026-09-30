@@ -20,7 +20,7 @@ const formComp = shallowRef(null as any);
 const formRef = ref();
 
 const state = reactive({
-  url: '/bpm/bus/main',
+  url: '/bpm/bus',
   form: {} as any,
 });
 
@@ -33,7 +33,7 @@ console.log("modules2", modules);
 onMounted(async () => {
   const id = useRoute().query?.id;
   state.form = await requestClient.get(`${state.url}/info/${id}`);
-  tmplData.value = await requestClient.get(`bpm/bus/tmpl/info/${state.form.tmpid}`);
+  tmplData.value = await requestClient.get(`bpm/bust/info/${state.form.tmpid}`);
   rule.value = JSON.parse(tmplData.value.frule);
   console.log(state.form);
   initTag.value = true;

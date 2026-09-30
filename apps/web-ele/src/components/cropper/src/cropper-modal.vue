@@ -72,6 +72,7 @@ function handleBeforeUpload(file: File) {
   });
   return false;
 }
+const fileList = ref([]);
 
 function handleCropend({ imgBase64 }: CropendResult) {
   previewSource.value = imgBase64;
@@ -117,40 +118,17 @@ async function handleOk() {
 }
 </script>
 <template>
-  <BasicModal
-    v-bind="$attrs"
-    :confirm-text="t('component.cropper.okText')"
-    :fullscreen-button="false"
-    :title="t('component.cropper.modalTitle')"
-    class="w-[800px]"
-  >
+  <BasicModal v-bind="$attrs" :confirm-text="t('component.cropper.okText')" :fullscreen-button="false" :title="t('component.cropper.modalTitle')" class="w-[800px]">
     <div :class="prefixCls">
       <div :class="`${prefixCls}-left`" class="w-full">
         <div :class="`${prefixCls}-cropper`">
-          <CropperImage
-            v-if="src"
-            :circled="circled"
-            :src="src"
-            crossorigin="anonymous"
-            height="300px"
-            @cropend="handleCropend"
-            @ready="handleReady"
-            @ready-error="handleReadyError"
-          />
+          <CropperImage v-if="src" :circled="circled" :src="src" crossorigin="anonymous" height="300px" @cropend="handleCropend" @ready="handleReady" @ready-error="handleReadyError" />
         </div>
 
         <div :class="`${prefixCls}-toolbar`">
-          <el-upload
-            :before-upload="handleBeforeUpload"
-            :file-list="[]"
-            accept="image/*"
-            style="height: 24px"
-          >
-            <el-tooltip
-              :content="t('component.cropper.selectImage')"
-              placement="bottom"
-            >
-              <el-button size="small" type="primary" style="width:26px">
+          <el-upload :before-upload="handleBeforeUpload" v-model:file-list="fileList" accept="image/*" style="height: 24px">
+            <el-tooltip :content="t('component.cropper.selectImage')" placement="bottom">
+              <el-button size="small" type="primary" style="width: 26px">
                 <template #icon>
                   <div class="flex items-center justify-center">
                     <el-icon>
@@ -163,7 +141,7 @@ async function handleOk() {
           </el-upload>
           <el-space>
             <el-tooltip :content="t('component.cropper.btn_reset')" placement="bottom">
-              <el-button :disabled="!src" size="small" type="primary" @click="handlerToolbar('reset')" style="width:26px">
+              <el-button :disabled="!src" size="small" type="primary" @click="handlerToolbar('reset')" style="width: 26px">
                 <template #icon>
                   <div class="flex items-center justify-center">
                     <el-icon>
@@ -175,7 +153,7 @@ async function handleOk() {
             </el-tooltip>
 
             <el-tooltip :content="t('component.cropper.btn_rotate_left')" placement="bottom">
-              <el-button :disabled="!src" size="small" type="primary" @click="handlerToolbar('rotate', -45)" style="width:26px">
+              <el-button :disabled="!src" size="small" type="primary" @click="handlerToolbar('rotate', -45)" style="width: 26px">
                 <template #icon>
                   <div class="flex items-center justify-center">
                     <el-icon>
@@ -187,7 +165,7 @@ async function handleOk() {
             </el-tooltip>
 
             <el-tooltip :content="t('component.cropper.btn_rotate_right')" placement="bottom">
-              <el-button :disabled="!src" pre-icon="ep:d-arrow-right" size="small" type="primary" @click="handlerToolbar('rotate', 45)" style="width:26px">
+              <el-button :disabled="!src" pre-icon="ep:d-arrow-right" size="small" type="primary" @click="handlerToolbar('rotate', 45)" style="width: 26px">
                 <template #icon>
                   <div class="flex items-center justify-center">
                     <el-icon>
@@ -199,7 +177,7 @@ async function handleOk() {
             </el-tooltip>
 
             <el-tooltip :content="t('component.cropper.btn_scale_x')" placement="bottom">
-              <el-button :disabled="!src" size="small" type="primary" @click="handlerToolbar('scaleX')" style="width:26px">
+              <el-button :disabled="!src" size="small" type="primary" @click="handlerToolbar('scaleX')" style="width: 26px">
                 <template #icon>
                   <div class="flex items-center justify-center">
                     <el-icon>
@@ -211,7 +189,7 @@ async function handleOk() {
             </el-tooltip>
 
             <el-tooltip :content="t('component.cropper.btn_scale_y')" placement="bottom">
-              <el-button :disabled="!src" size="small" type="primary" @click="handlerToolbar('scaleY')" style="width:26px">
+              <el-button :disabled="!src" size="small" type="primary" @click="handlerToolbar('scaleY')" style="width: 26px">
                 <template #icon>
                   <div class="flex items-center justify-center">
                     <el-icon>
@@ -223,7 +201,7 @@ async function handleOk() {
             </el-tooltip>
 
             <el-tooltip :content="t('component.cropper.btn_zoom_in')" placement="bottom">
-              <el-button :disabled="!src" size="small" type="primary" @click="handlerToolbar('zoom', 0.1)" style="width:26px">
+              <el-button :disabled="!src" size="small" type="primary" @click="handlerToolbar('zoom', 0.1)" style="width: 26px">
                 <template #icon>
                   <div class="flex items-center justify-center">
                     <el-icon>
@@ -235,7 +213,7 @@ async function handleOk() {
             </el-tooltip>
 
             <el-tooltip :content="t('component.cropper.btn_zoom_out')" placement="bottom">
-              <el-button :disabled="!src" size="small" type="primary" @click="handlerToolbar('zoom', -0.1)" style="width:26px">
+              <el-button :disabled="!src" size="small" type="primary" @click="handlerToolbar('zoom', -0.1)" style="width: 26px">
                 <template #icon>
                   <div class="flex items-center justify-center">
                     <el-icon>
@@ -250,11 +228,7 @@ async function handleOk() {
       </div>
       <div :class="`${prefixCls}-right`">
         <div :class="`${prefixCls}-preview`">
-          <img
-            v-if="previewSource"
-            :alt="t('component.cropper.preview')"
-            :src="previewSource"
-          />
+          <img v-if="previewSource" :alt="t('component.cropper.preview')" :src="previewSource" />
         </div>
         <template v-if="previewSource">
           <div :class="`${prefixCls}-group`">
@@ -290,20 +264,7 @@ async function handleOk() {
     height: 300px;
     background: #eee;
     background-image:
-      linear-gradient(
-        45deg,
-        rgb(0 0 0 / 25%) 25%,
-        transparent 0,
-        transparent 75%,
-        rgb(0 0 0 / 25%) 0
-      ),
-      linear-gradient(
-        45deg,
-        rgb(0 0 0 / 25%) 25%,
-        transparent 0,
-        transparent 75%,
-        rgb(0 0 0 / 25%) 0
-      );
+      linear-gradient(45deg, rgb(0 0 0 / 25%) 25%, transparent 0, transparent 75%, rgb(0 0 0 / 25%) 0), linear-gradient(45deg, rgb(0 0 0 / 25%) 25%, transparent 0, transparent 75%, rgb(0 0 0 / 25%) 0);
     background-position:
       0 0,
       12px 12px;

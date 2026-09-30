@@ -7,7 +7,7 @@ const emits = defineEmits(['close']);
 const formRef = ref();
 
 const state = reactive({
-  url: '/tool/dict/data',
+  url: '/tool/dictd',
   show: false,
   form: {} as any,
 });
@@ -22,7 +22,7 @@ const open = async (data: any) => {
     state.form = { avtag: true };
     state.form.dicid = data.dicid;
   }
-  rdata.dicts = await requestClient.get(`/tool/dict/main/list`);
+  rdata.dicts = await requestClient.get(`/tool/dict/list`);
   state.show = true;
   formRef?.value?.clearValidate();
 };

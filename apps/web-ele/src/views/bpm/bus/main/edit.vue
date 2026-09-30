@@ -23,7 +23,7 @@ const formComp = shallowRef(null as any);
 
 // const ComponentA = () => import('./ComponentA.vue');
 const state = reactive({
-  url: '/bpm/bus/main',
+  url: '/bpm/bus',
   form: { prxml: '' } as any,
 });
 
@@ -39,7 +39,7 @@ onMounted(async () => {
     state.form.tmpid = useRoute().query?.tmpid;
     state.form.tmpna = useRoute().query?.tmpna;
   }
-  tmplData.value = await requestClient.get(`bpm/bus/tmpl/info/${state.form.tmpid}`);
+  tmplData.value = await requestClient.get(`bpm/bust/info/${state.form.tmpid}`);
   rule.value = JSON.parse(tmplData.value.frule);
   state.form.prdid = tmplData.value.prdid;
   if (tmplData.value.ftype === 1) {

@@ -7,7 +7,7 @@ import { listDelete, listItemDelete, listQuery, listSelect } from '#/utils/page/
 import { emitter } from './mitt';
 
 const state = reactive({
-  url: '/bpm/bus/tmpl',
+  url: '/bpm/bust',
   loading: false,
   ids: [],
   form: {
@@ -64,7 +64,7 @@ function handleEdit(row: any) {
   <Page auto-content-height>
     <div class="flex h-full gap-[8px]">
       <div class="w-[260px]">
-        <CateTree @node-click="nodeClick" url="/bpm/bus/cate/tree" />
+        <CateTree @node-click="nodeClick" url="/bpm/busc/tree" />
       </div>
       <el-card style="height: 100%" body-style="height: 100%" class="box-card flex-1 overflow-hidden">
         <template #header>

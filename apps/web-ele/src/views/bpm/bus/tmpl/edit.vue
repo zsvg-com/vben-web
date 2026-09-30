@@ -7,7 +7,7 @@ import { useTabs } from '@vben/hooks';
 import FcDesigner from '@form-create/designer';
 
 import { requestClient } from '#/api/request';
-import OrgModal from '#/components/sys/OrgModal.vue';
+import ActorModal from '#/components/sys/ActorModal.vue';
 import WfDefEdit from '#/components/bpm/def/dedit.vue';
 import { tabSave } from '#/utils/page/edit';
 
@@ -16,7 +16,7 @@ import { emitter } from './mitt';
 const formRef = ref();
 
 const state = reactive({
-  url: '/bpm/bus/tmpl',
+  url: '/bpm/bust',
   form: { prxml: '' } as any,
 });
 
@@ -31,7 +31,7 @@ onMounted(async () => {
       state.form.catid = catid;
     }
   }
-  cateOptions.value = await requestClient.get('/bpm/bus/cate/tree');
+  cateOptions.value = await requestClient.get('/bpm/busc/tree');
   wfShowTag.value = true;
   formRef?.value?.clearValidate();
   if (id) {
@@ -67,33 +67,33 @@ const cateOptions = ref([]);
 const wfShowTag = ref(false);
 const wfDefEditRef = ref();
 
-// region -----组织架构逻辑-----
-const orgModal = ref();
+// region -----成员逻辑-----
+const actorModal = ref();
 const cdata = reactive({}) as any;
 
 const openUsmenModal = () => {
-  orgModal.value.open({
+  actorModal.value.open({
     opener: 'usmen',
-    orgType: 15,
+    actorType: 15,
     selectMode: 2,
-    orgs: toRaw(form.value.usmen),
+    actors: toRaw(form.value.usmen),
   });
 };
 
 const openDvmenModal = () => {
-  orgModal.value.open({
+  actorModal.value.open({
     opener: 'dvmen',
-    orgType: 15,
+    actorType: 15,
     selectMode: 2,
-    orgs: toRaw(form.value.dvmen),
+    actors: toRaw(form.value.dvmen),
   });
 };
 
-const closeOrgModal = (data: any) => {
+const closeActorModal = (data: any) => {
   if (data.opener === 'usmen') {
-    form.value.usmen = data.orgs && data.orgs.length > 0 ? data.orgs : null;
+    form.value.usmen = data.actors && data.actors.length > 0 ? data.actors : null;
   } else if (data.opener === 'dvmen') {
-    form.value.dvmen = data.orgs && data.orgs.length > 0 ? data.orgs : null;
+    form.value.dvmen = data.actors && data.actors.length > 0 ? data.actors : null;
   }
 };
 
@@ -184,6 +184,6 @@ const config = {
         </el-form>
       </div>
     </el-card>
-    <OrgModal ref="orgModal" @close="closeOrgModal" />
+    <ActorModal ref="actorModal" @close="closeActorModal" />
   </Page>
 </template>

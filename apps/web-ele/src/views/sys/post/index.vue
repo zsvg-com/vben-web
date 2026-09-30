@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { Page } from '@vben/common-ui';
 
-import DeptTree from '#/components/tree/ViewTree.vue';
+import OrgTree from '#/components/tree/ViewTree.vue';
 import { listDelete, listItemDelete, listQuery, listSelect } from '#/utils/page/list';
 
 import DrawerEdit from './edit.vue';
@@ -24,7 +24,7 @@ onMounted(async () => {
 });
 
 const nodeClick = async (node: any) => {
-  state.form.depid = node.id;
+  state.form.orgid = node.id;
   await listQuery(state);
 };
 
@@ -39,7 +39,7 @@ const editClose = async () => {
   <Page auto-content-height>
     <div class="flex h-full gap-[8px]">
       <div class="w-[260px]">
-        <DeptTree @node-click="nodeClick" url="/sys/dept/tree" tip="部门名称" :expand="true" />
+        <OrgTree @node-click="nodeClick" url="/sys/org/tree" tip="组织名称" :expand="true" />
       </div>
       <el-card style="height: 100%" body-style="height: 100%" class="box-card flex-1 overflow-hidden">
         <template #header>
@@ -49,7 +49,7 @@ const editClose = async () => {
               <el-button type="primary" @click="listQuery(state)" icon="Search"> 查询</el-button>
             </el-space>
             <el-space>
-              <el-button icon="Plus" type="success" plain @click="editRef.open({ depid: state.form.depid })">新增 </el-button>
+              <el-button icon="Plus" type="success" plain @click="editRef.open({ orgid: state.form.orgid })">新增 </el-button>
               <el-button icon="Delete" type="danger" plain @click="listDelete(state)" :disabled="state.multiple">删除 </el-button>
             </el-space>
           </div>
@@ -72,7 +72,7 @@ const editClose = async () => {
               <span class="link_span" @click="editRef.open({ id: scope.row.id })">{{ scope.row.name }}</span>
             </template>
           </el-table-column>
-          <el-table-column label="所属机构/部门" align="center" prop="depna" width="250" />
+          <el-table-column label="所属组织" align="center" prop="orgna" width="250" />
           <el-table-column label="创建时间" align="center" prop="crtim" width="164" />
           <el-table-column label="备注" align="center" prop="notes" />
           <el-table-column label="操作" fixed="right" align="center" width="86" class-name="small-padding fixed-width">

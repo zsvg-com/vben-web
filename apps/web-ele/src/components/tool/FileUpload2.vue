@@ -27,7 +27,7 @@ const open = async (url: string) => {
     // eslint-disable-next-line unicorn/prefer-string-slice
     state.uploadUrl = url.startsWith('/') ? `${import.meta.env.VITE_GLOB_API_URL}${url.substring(1, url.length - 1)}` : `${import.meta.env.VITE_GLOB_API_URL}${url}`;
   } else {
-    state.uploadUrl = `${import.meta.env.VITE_GLOB_API_URL}/tool/oss/main/upload`;
+    state.uploadUrl = `${import.meta.env.VITE_GLOB_API_URL}/tool/oss/upload`;
   }
   dialogVisible.value = true;
 };

@@ -60,8 +60,8 @@ const MemberSelectRule: DragRule = {
       },
       {
         type: 'input',
-        title: t?.('MemberSelect.deptId') || '部门id',
-        field: 'deptId',
+        title: t?.('MemberSelect.orgid') || '组织id',
+        field: 'orgid',
       },
     ];
   },
